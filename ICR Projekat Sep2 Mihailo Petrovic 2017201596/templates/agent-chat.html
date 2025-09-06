@@ -1,0 +1,27 @@
+<div class="modal-header">
+  <h5 class="modal-title">Agent Chat</h5>
+  <button type="button" class="close" ng-click="chat.close()">&times;</button>
+</div>
+
+<div class="modal-body">
+  <div class="mb-3 p-2 bg-light" style="height:300px; overflow-y:auto;">
+    <div ng-repeat="m in chat.messages" class="mb-2">
+      <strong ng-if="m.from==='agent'">Agent:</strong>
+      <strong ng-if="m.from==='user'">You:</strong>
+      {{ m.text }}
+    </div>
+  </div>
+
+  <form name="chatForm" ng-submit="chat.send(chatForm)" novalidate>
+    <div class="input-group">
+      <input id="agent-input"
+             type="text"
+             class="form-control"
+             ng-model="chat.userInput"
+             required>
+      <div class="input-group-append">
+        <button class="btn btn-primary" type="submit" ng-disabled="chatForm.$invalid">Send</button>
+      </div>
+    </div>
+  </form>
+</div>

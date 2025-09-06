@@ -1,0 +1,16 @@
+<div ng-if="vm.loading">Loading…</div>
+<div class="text-danger" ng-if="!vm.loading && vm.error">{{ vm.error }}</div>
+
+<div ng-if="!vm.loading && vm.product">
+  <div class="row">
+    <div class="col-md-6">
+      <img ng-src="{{vm.product.image}}" class="img-fluid" alt="{{vm.product.name}}">
+    </div>
+    <div class="col-md-6">
+      <h2>{{vm.product.name}}</h2>
+      <p>{{vm.product.description}}</p>
+      <p><strong>{{vm.product.price | currency}}</strong></p>
+      <button class="btn btn-primary" ng-click="vm.addToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>
